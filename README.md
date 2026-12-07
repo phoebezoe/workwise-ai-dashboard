@@ -1,24 +1,41 @@
-# WorkWise AI Dashboard
+# WorkWise AI
 
-Build a responsive productivity dashboard called "WorkWise AI". Include a left sidebar with navigation: Dashboard, Email Generator, Meeting Summarizer, Task Planner, AI Assistant. Make it professional and modern with a clean blue and white theme. It must work on desktop and mobile. Add a footer note: "AI-generated content may contain errors. Please review before use
+An AI-powered workplace productivity assistant that helps office workers write emails, summarise meetings, plan their day, and get quick answers, all in one dashboard.
 
-This project was built with [Lovable](https://lovable.dev).
+## Project Overview
 
-## Build with Lovable
+Office workers lose hours each week on repetitive tasks like writing emails and processing meeting notes. WorkWise AI automates these tasks in one place, using AI to produce drafts that users can review and use.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c00a3175-fe03-483f-b8cf-bfccc372de7d).
+## Features Implemented
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **Dashboard** with sidebar navigation, responsive for desktop and mobile
+- **Smart Email Generator**: professional emails in different tones and lengths
+- **Meeting Notes Summarizer**: summary, action items, decisions, and deadlines
+- **AI Task Planner**: prioritised daily or weekly schedules
+- **AI Assistant**: chat-based workplace helper
+- **Responsible AI disclaimer** on the app: AI output may contain errors and should be reviewed
 
-## Development
+## Technologies and Tools Used
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Lovable (app builder and built-in AI)
+- Claude (project planning and prompt design)
+- React, TypeScript, Vite, Tailwind CSS
+- GitHub
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+## Setup Instructions
+
+```bash
+git clone https://github.com/<your-username>/workwise-ai-dashboard.git
+cd workwise-ai-dashboard
+npm install
 npm run dev
 ```
+
+Open the local address shown in the terminal (usually http://localhost:5173).
+
+## Team Members
+
+- Phoebe
+
+> **Disclaimer:** AI-generated content may contain errors. Please review it before use, and do not enter confidential or personal information.
+
