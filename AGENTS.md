@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App shell (sidebar, header, footer note) lives in `src/routes/_authenticated/route.tsx`; every app page is a child of it. Why: the whole app is gated, and `/auth` must render without the shell.
+- `/` only redirects to `/dashboard`; never add `_authenticated/index.tsx`. Why: two files claiming `/` break the build.
+- All model calls go through `src/lib/ai.server.ts` (`runText`, error mapping) or `src/routes/api/chat.ts` for the streamed chat. Why: one place for the model id and error handling.
+- Every AI server function uses `requireSupabaseAuth`; `/api/chat` verifies the bearer with `getRequestUser`. Why: AI usage is billed, so only signed-in users may trigger it.
+- Sidebar items come from `src/components/nav-items.ts`. Why: sidebar, header title and dashboard cards stay in sync.
+- Chat UI is composed from `src/components/ai-elements/*`; do not hand-build transcript or composer primitives.
