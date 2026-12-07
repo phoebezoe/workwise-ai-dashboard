@@ -37,5 +37,5 @@ Open the local address shown in the terminal (usually http://localhost:5173).
 
 - Phoebe
 
-> **Disclaimer:** AI-generated content may contain errors. Please review it before use, and do not enter confidential or personal information.
+
 
