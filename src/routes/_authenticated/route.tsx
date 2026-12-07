@@ -22,10 +22,10 @@ function AppShell() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-svh w-full bg-background">
+      <div className="flex min-h-svh w-full bg-background bg-sky">
         <AppSidebar />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b bg-surface/85 px-3 backdrop-blur-md sm:px-5">
+          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-glass-border bg-surface/70 px-3 backdrop-blur-md sm:px-5">
             <SidebarTrigger aria-label="Toggle navigation" />
             <div className="h-5 w-px bg-border" />
             <p className="min-w-0 truncate text-sm font-semibold text-foreground">
@@ -37,7 +37,7 @@ function AppShell() {
               <Outlet />
             </div>
           </main>
-          <footer className="border-t bg-surface px-4 py-3 text-center text-xs text-muted-foreground">
+          <footer className="relative z-10 border-t border-glass-border bg-surface/70 backdrop-blur-md px-4 py-3 text-center text-xs text-muted-foreground">
             AI-generated content may contain errors. Please review before use.
           </footer>
         </div>

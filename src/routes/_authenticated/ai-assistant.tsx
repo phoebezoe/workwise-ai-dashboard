@@ -225,7 +225,7 @@ function AiAssistant() {
         </AlertDialog>
       </div>
 
-      <div className="flex h-[calc(100svh-17rem)] min-h-[26rem] flex-col overflow-hidden rounded-xl border bg-card shadow-soft">
+      <div className="flex h-[calc(100svh-17rem)] min-h-[26rem] flex-col overflow-hidden glass rounded-xl border">
         <Conversation className="flex-1">
           <ConversationContent className="mx-auto w-full max-w-3xl">
             {messages.length === 0 ? (
@@ -270,7 +270,7 @@ function AiAssistant() {
           <ConversationScrollButton />
         </Conversation>
 
-        <div ref={composerRef} className="border-t bg-surface p-3 sm:p-4">
+        <div ref={composerRef} className="border-t border-glass-border bg-surface/60 p-3 sm:p-4">
           <PromptInput onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
             <PromptInputTextarea placeholder="Message the assistant…" aria-label="Message the assistant" />
             <PromptInputFooter className="justify-end">

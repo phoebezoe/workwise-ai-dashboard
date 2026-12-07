@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+import { SkyClouds } from "@/components/sky-clouds";
 import { toolItems } from "@/components/nav-items";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -25,7 +26,8 @@ const tips = [
 
 function Dashboard() {
   return (
-    <div className="space-y-8">
+    <div className="relative z-0 space-y-8">
+      <SkyClouds />
       <section className="relative overflow-hidden rounded-2xl bg-gradient-primary px-6 py-9 text-primary-foreground shadow-elegant sm:px-10 sm:py-12">
         <div
           aria-hidden="true"
@@ -57,14 +59,14 @@ function Dashboard() {
             <Link
               key={tool.url}
               to={tool.url}
-              className="group flex gap-4 rounded-xl border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elegant"
+              className="glass group flex gap-4 rounded-xl border p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow focus-visible:-translate-y-1.5 focus-visible:shadow-glow focus-visible:outline-hidden motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <tool.icon className="size-5" />
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold text-foreground">{tool.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{tool.description}</p>
+                <p className="mt-1 text-sm text-foreground/75">{tool.description}</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                   Open
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -75,13 +77,13 @@ function Dashboard() {
         </div>
       </section>
 
-      <section aria-labelledby="tips-heading" className="rounded-xl border bg-card p-6 shadow-soft">
+      <section aria-labelledby="tips-heading" className="glass rounded-xl border p-6">
         <h2 id="tips-heading" className="text-lg font-bold tracking-tight text-foreground">
           Tips for better results
         </h2>
         <ul className="mt-4 space-y-3">
           {tips.map((tip) => (
-            <li key={tip} className="flex items-start gap-3 text-sm text-muted-foreground">
+            <li key={tip} className="flex items-start gap-3 text-sm text-foreground/80">
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
               {tip}
             </li>
