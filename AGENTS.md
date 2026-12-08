@@ -37,3 +37,4 @@ use the editor.
 - Every AI server function uses `requireSupabaseAuth`; `/api/chat` verifies the bearer with `getRequestUser`. Why: AI usage is billed, so only signed-in users may trigger it.
 - Sidebar items come from `src/components/nav-items.ts`. Why: sidebar, header title and dashboard cards stay in sync.
 - Chat UI is composed from `src/components/ai-elements/*`; do not hand-build transcript or composer primitives.
+- AI results shown as structured UI (cards, timelines) use `runJson` with a JSON schema; the zod result schema and text formatters live in a client-safe `src/lib/<tool>.ts`. Why: the page renders typed fields instead of parsing prose.

@@ -23,7 +23,7 @@ export const navItems = [
     title: "Task Planner",
     url: "/task-planner",
     icon: CalendarCheck,
-    description: "Turn a messy to-do list into a prioritized, realistic plan.",
+    description: "Add your tasks and get a realistic daily or weekly schedule.",
   },
   {
     title: "AI Assistant",

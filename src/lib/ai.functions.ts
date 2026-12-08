@@ -3,9 +3,10 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-import { EMAIL_LENGTHS, EMAIL_TONES, PLAN_TIMEFRAMES } from "./ai-options";
+import { EMAIL_LENGTHS, EMAIL_TONES } from "./ai-options";
 import { runJson, runText } from "./ai.server";
 import { meetingResultSchema } from "./meeting";
+import { planInputSchema, planRequestText, planResultSchema } from "./planner";
 
 const emailSchema = z.object({
   recipient: z.string().trim().max(200),
@@ -67,23 +68,56 @@ export const summarizeMeeting = createServerFn({ method: "POST" })
     runJson("meeting", MEETING_PROMPT, data.notes, meetingFormat, (v) => meetingResultSchema.parse(v)),
   );
 
-const planSchema = z.object({
-  tasks: z.string().trim().min(3).max(8000),
-  timeframe: z.enum(PLAN_TIMEFRAMES),
-  hours: z.string().trim().max(100),
-});
+const PLAN_PROMPT =
+  "You are a productivity coach. Create a realistic schedule from the tasks provided. Put High priority tasks first, fit everything within the working hours, add short breaks, and group similar tasks together. For a weekly plan, spread the tasks across Monday to Friday and avoid overloading any single day. Do not invent tasks that were not provided. If the tasks do not fit in the time available, say so and suggest what to move.";
+
+const planFormat = {
+  name: "schedule",
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["fits", "note", "days"],
+    properties: {
+      fits: { type: "boolean", description: "Whether every task fits in the time available." },
+      note: {
+        type: "string",
+        description: "If the tasks do not fit, say so and suggest what to move. Otherwise an empty string.",
+      },
+      days: {
+        type: "array",
+        description: "One entry named 'Today' for a daily plan; one entry per weekday used for a weekly plan.",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["day", "items"],
+          properties: {
+            day: str,
+            items: {
+              type: "array",
+              description: "Time blocks in order, including breaks.",
+              items: {
+                type: "object",
+                additionalProperties: false,
+                required: ["start", "end", "title", "kind", "priority"],
+                properties: {
+                  start: { type: "string", description: "24-hour HH:MM" },
+                  end: { type: "string", description: "24-hour HH:MM" },
+                  title: { type: "string", description: "The task name as provided, or 'Break'." },
+                  kind: { type: "string", enum: ["task", "break"] },
+                  priority: { type: "string", enum: ["High", "Medium", "Low", "None"], description: "'None' for breaks." },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+};
 
 export const planTasks = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => planSchema.parse(d))
+  .inputValidator((d) => planInputSchema.parse(d))
   .handler(async ({ data }) =>
-    runText(
-      "plan",
-      [
-        "You are a practical productivity coach. Turn the user's task list into a realistic plan for the given timeframe.",
-        "Reply in Markdown: '## Priorities' (a numbered list, most important first, each with a rough time estimate and a one-line reason), '## Schedule' (the tasks arranged into time blocks or days that fit the timeframe and available time), '## Tips' (2-3 short suggestions, including what to postpone or delegate if it doesn't all fit).",
-        "Do not invent tasks the user did not mention. Reply in the language of the task list.",
-      ].join(" "),
-      `Timeframe: ${data.timeframe}\nTime available: ${data.hours || "not specified"}\n\nTasks:\n${data.tasks}`,
-    ),
+    runJson("plan", PLAN_PROMPT, planRequestText(data), planFormat, (v) => planResultSchema.parse(v)),
   );
