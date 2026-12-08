@@ -4,7 +4,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 import { EMAIL_LENGTHS, EMAIL_TONES, PLAN_TIMEFRAMES } from "./ai-options";
-import { runText } from "./ai.server";
+import { runJson, runText } from "./ai.server";
+import { meetingResultSchema } from "./meeting";
 
 const emailSchema = z.object({
   recipient: z.string().trim().max(200),
@@ -33,20 +34,37 @@ const meetingSchema = z.object({
   notes: z.string().trim().min(20).max(30000),
 });
 
+const MEETING_PROMPT =
+  "You are a meeting analyst. From the notes provided, extract: 1) a 3-sentence summary, 2) action items as 'Task - Owner - Deadline', 3) decisions made. If an owner or deadline is not stated, write 'Not specified' instead of guessing. Do not add information that is not in the notes.";
+
+const str = { type: "string" };
+const meetingFormat = {
+  name: "meeting_summary",
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["summary", "action_items", "decisions"],
+    properties: {
+      summary: str,
+      action_items: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["task", "owner", "deadline"],
+          properties: { task: str, owner: str, deadline: str },
+        },
+      },
+      decisions: { type: "array", items: str },
+    },
+  },
+};
+
 export const summarizeMeeting = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => meetingSchema.parse(d))
   .handler(async ({ data }) =>
-    runText(
-      "meeting",
-      [
-        "You summarize meeting notes or transcripts for busy professionals.",
-        "Reply in Markdown with exactly these sections: '## Summary' (3-5 sentences), '## Key decisions' (bullets), '## Action items' (bullets in the form '**Owner** — task (due date)'), '## Open questions' (bullets).",
-        "Only use what is in the notes. Where an owner or due date is missing, write 'Unassigned' or 'No date'. If a section has nothing, write 'None noted.'",
-        "Reply in the language of the notes.",
-      ].join(" "),
-      data.notes,
-    ),
+    runJson("meeting", MEETING_PROMPT, data.notes, meetingFormat, (v) => meetingResultSchema.parse(v)),
   );
 
 const planSchema = z.object({
