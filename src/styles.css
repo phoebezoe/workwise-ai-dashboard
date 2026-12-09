@@ -320,3 +320,14 @@
     animation: none;
   }
 }
+h1,
+h1 + p {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #1b0f2e !important;
+  text-shadow: none !important;
+  padding: 4px 14px;
+  border-radius: 10px;
+  width: fit-content;
+}
