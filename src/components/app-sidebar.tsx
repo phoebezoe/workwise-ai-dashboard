@@ -36,7 +36,7 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" className="border-sidebar-border">
       <SidebarHeader>
         <Link
           to="/dashboard"
@@ -44,14 +44,14 @@ export function AppSidebar() {
           className="flex h-10 items-center gap-2.5 overflow-hidden rounded-md px-1"
         >
           <img src="/favicon.svg" alt="" width={32} height={32} className="size-8 shrink-0" />
-          <span className="truncate text-base font-bold tracking-tight text-foreground group-data-[collapsible=icon]:hidden">
+          <span className="truncate font-heading text-lg font-bold text-foreground group-data-[collapsible=icon]:hidden">
             WorkWise <span className="text-primary">AI</span>
           </span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground">Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -60,7 +60,7 @@ export function AppSidebar() {
                     asChild
                     isActive={currentPath === item.url}
                     tooltip={item.title}
-                    className="h-10 font-medium data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
+                    className="h-10 font-medium [&>svg]:text-icon data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:hover:bg-sidebar-primary data-[active=true]:hover:text-sidebar-primary-foreground data-[active=true]:[&>svg]:text-sidebar-primary-foreground"
                   >
                     <Link to={item.url} onClick={() => setOpenMobile(false)}>
                       <item.icon />
@@ -82,7 +82,7 @@ export function AppSidebar() {
             >
               {user.email}
             </p>
-            <SidebarMenuButton onClick={handleSignOut} tooltip="Sign out" className="h-10 font-medium">
+            <SidebarMenuButton onClick={handleSignOut} tooltip="Sign out" className="h-10 font-medium [&>svg]:text-icon">
               <LogOut />
               <span>Sign out</span>
             </SidebarMenuButton>

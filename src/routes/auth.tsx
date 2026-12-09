@@ -1,4 +1,6 @@
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
+
+import { PixelCity } from "@/components/pixel-city";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -57,12 +59,13 @@ function AuthPage() {
     "h-11 w-full justify-center gap-2.5 rounded-lg border border-[#747775] bg-[#FFFFFF] px-3 text-sm font-medium leading-5 text-[#1F1F1F] hover:bg-[#F2F2F2] hover:text-[#1F1F1F]";
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background bg-sky px-4 py-10">
-      <div className="w-full max-w-sm">
+    <div className="flex min-h-svh items-center justify-center px-4 py-10">
+      <PixelCity />
+      <div className="relative z-10 w-full max-w-sm">
         <div className="glass rounded-2xl border p-7 sm:p-8">
           <div className="flex items-center gap-2.5">
             <img src="/favicon.svg" alt="" width={36} height={36} className="size-9" />
-            <span className="text-lg font-bold tracking-tight">
+            <span className="font-heading text-xl font-bold">
               WorkWise <span className="text-primary">AI</span>
             </span>
           </div>

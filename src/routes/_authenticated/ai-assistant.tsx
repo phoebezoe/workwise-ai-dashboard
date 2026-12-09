@@ -276,7 +276,7 @@ function AiAssistant() {
           <ConversationScrollButton />
         </Conversation>
 
-        <div ref={composerRef} className="border-t border-glass-border bg-surface/60 p-3 sm:p-4">
+        <div ref={composerRef} className="border-t border-glass-border p-3 sm:p-4">
           <PromptInput onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
             <PromptInputTextarea placeholder="Message the assistant…" aria-label="Message the assistant" />
             <PromptInputFooter className="justify-end">

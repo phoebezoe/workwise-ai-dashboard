@@ -62,7 +62,7 @@ function ResultCard({
     <Card className="shadow-soft">
       <CardHeader className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 space-y-0 border-b py-4">
         <CardTitle className="flex min-w-0 items-center gap-2 text-base">
-          <span className="shrink-0 text-primary [&_svg]:size-4">{icon}</span>
+          <span className="shrink-0 text-icon [&_svg]:size-4">{icon}</span>
           <span className="truncate">{title}</span>
         </CardTitle>
         <Button variant="outline" size="sm" onClick={() => copyText(copy)} aria-label={`Copy ${title}`}>
@@ -169,7 +169,7 @@ function MeetingSummarizer() {
           {mutation.isPending ? (
             <Card className="shadow-soft">
               <CardContent className="flex min-h-40 items-center justify-center gap-3 pt-6 text-sm text-muted-foreground">
-                <Loader2 className="size-5 animate-spin text-primary" />
+                <Loader2 className="size-5 animate-spin text-icon" />
                 Reading your notes…
               </CardContent>
             </Card>

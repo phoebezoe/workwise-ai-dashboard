@@ -334,7 +334,7 @@ function TaskPlanner() {
           <CardContent className="flex-1 pt-5" aria-live="polite">
             {mutation.isPending ? (
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Loader2 className="size-5 animate-spin text-primary" />
+                <Loader2 className="size-5 animate-spin text-icon" />
                 Building your plan…
               </div>
             ) : error ? (
