@@ -31,7 +31,7 @@ Office workers lose hours each week on repetitive tasks like writing emails, pro
 You need [Node.js](https://nodejs.org/) (version 20 or later) and Git.
 
 ```bash
-git clone https://github.com/<your-username>/workwise-ai-dashboard.git
+git clone https://github.com/phoebezoe/workwise-ai-dashboard.git
 cd workwise-ai-dashboard
 npm install
 npm run dev
