@@ -1,7 +1,7 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import type { ChatStatus } from "ai";
-import { MessageSquareText, RotateCcw } from "lucide-react";
+import { MessageSquareText, SendHorizontal, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -72,9 +72,9 @@ function AssistantError({ reset }: ErrorComponentProps) {
 }
 
 const suggestions = [
-  "Help me prepare for a performance review",
-  "Give me an agenda for a 30-minute kickoff meeting",
-  "How do I say no to extra work politely?",
+  "Help me write a polite follow-up",
+  "How do I prioritise my tasks?",
+  "Tips for running a good meeting",
 ];
 
 function AiAssistant() {
@@ -177,11 +177,11 @@ function AiAssistant() {
     }
   };
 
-  const startOver = async () => {
+  const clearChat = async () => {
     abortRef.current?.abort();
     const { error: deleteError } = await supabase.from("chat_messages").delete().eq("user_id", user.id);
     if (deleteError) {
-      toast.error("The conversation couldn't be cleared. Please try again.");
+      toast.error("The chat couldn't be cleared. Please try again.");
       return;
     }
     setMessages([]);
@@ -206,20 +206,20 @@ function AiAssistant() {
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="outline" size="sm" disabled={messages.length === 0}>
-              <RotateCcw />
-              Start over
+              <Trash2 />
+              Clear chat
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Start a new conversation?</AlertDialogTitle>
+              <AlertDialogTitle>Clear this chat?</AlertDialogTitle>
               <AlertDialogDescription>
                 This permanently deletes the current conversation from your account.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={startOver}>Delete and start over</AlertDialogAction>
+              <AlertDialogAction onClick={clearChat}>Clear chat</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -246,7 +246,7 @@ function AiAssistant() {
             ) : (
               messages.map((message) => (
                 <Message key={message.id} from={message.role}>
-                  <MessageContent className="group-[.is-user]:bg-primary group-[.is-user]:text-primary-foreground">
+                  <MessageContent className="rounded-2xl px-4 py-3 group-[.is-user]:rounded-2xl group-[.is-user]:rounded-br-sm group-[.is-user]:bg-primary group-[.is-user]:text-primary-foreground group-[.is-assistant]:rounded-bl-sm group-[.is-assistant]:border group-[.is-assistant]:border-glass-border group-[.is-assistant]:bg-card group-[.is-assistant]:shadow-xs">
                     {message.parts.map((part, index) =>
                       message.role === "assistant" ? (
                         <MessageResponse key={index}>{part.text}</MessageResponse>
@@ -260,7 +260,13 @@ function AiAssistant() {
                 </Message>
               ))
             )}
-            {status === "submitted" ? <Shimmer className="text-sm">Thinking…</Shimmer> : null}
+            {status === "submitted" ? (
+              <Message from="assistant" role="status">
+                <MessageContent className="rounded-2xl rounded-bl-sm border border-glass-border bg-card px-4 py-3 shadow-xs">
+                  <Shimmer className="text-sm">typing...</Shimmer>
+                </MessageContent>
+              </Message>
+            ) : null}
             {error ? (
               <p role="alert" className="text-sm text-destructive">
                 {error}
@@ -274,9 +280,24 @@ function AiAssistant() {
           <PromptInput onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
             <PromptInputTextarea placeholder="Message the assistant…" aria-label="Message the assistant" />
             <PromptInputFooter className="justify-end">
-              <PromptInputSubmit status={status} onStop={() => abortRef.current?.abort()} />
+              <PromptInputSubmit
+                status={status}
+                onStop={() => abortRef.current?.abort()}
+                size={busy ? "icon-sm" : "sm"}
+                aria-label={busy ? "Stop" : "Send"}
+              >
+                {busy ? undefined : (
+                  <>
+                    Send
+                    <SendHorizontal className="size-4" />
+                  </>
+                )}
+              </PromptInputSubmit>
             </PromptInputFooter>
           </PromptInput>
+          <p className="mx-auto mt-2 w-full max-w-3xl text-center text-xs text-muted-foreground">
+            AI-generated content may contain errors. Please review before use.
+          </p>
         </div>
       </div>
     </div>
